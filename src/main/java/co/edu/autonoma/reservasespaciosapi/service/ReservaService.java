@@ -123,17 +123,7 @@ public class ReservaService {
     }
 
     private ReservaResponse mapearAResponse(ReservaEntity entity) {
-        return new ReservaResponse(
-                entity.getId(),
-                entity.getUsuario().getId(),
-                entity.getUsuario().getNombre(),
-                entity.getEspacio().getId(),
-                entity.getEspacio().getNombre(),
-                entity.getFechaInicio(),
-                entity.getFechaFin(),
-                entity.getCantidadAsistentes(),
-                entity.getEstado()
-        );
+        return ReservaResponse.desde(entity);
     }
 }
 
