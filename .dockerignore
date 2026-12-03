@@ -1,0 +1,5 @@
+# Solo se necesita el JAR para construir la imagen; no enviar claves ni fuentes.
+**
+!Dockerfile
+!target/
+!target/*.jar

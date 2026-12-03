@@ -5,3 +5,4 @@ workspace:
 localResources:
   collections:
     - ../Taller seguridad básica de reservas
+    - ../Taller Docker

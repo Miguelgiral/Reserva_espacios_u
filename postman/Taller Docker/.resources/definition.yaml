@@ -1,0 +1,4 @@
+$kind: collection
+description: Comprobación de 200, 401 y 403 con la API ejecutada en Docker Compose.
+variables:
+  baseUrl: http://localhost:8080
