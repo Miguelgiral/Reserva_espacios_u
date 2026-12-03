@@ -1,0 +1,7 @@
+$kind: collection
+description: Ejecutar en orden. GET de reservas público, escrituras autenticadas, DELETE de restricciones solo ADMIN. Se crean datos de demostración. HTTP Basic y BCrypt; JWT no se implementa en este taller.
+variables:
+  baseUrl: http://localhost:8080
+  usuarioId: "1"
+  espacioId: "1"
+  restriccionId: ""
