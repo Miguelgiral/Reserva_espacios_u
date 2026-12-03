@@ -1,0 +1,39 @@
+$kind: http-request
+description: "Predicción: HTTP 401. Ejecutar en orden 01 a 06. Usuarios de demostración del taller."
+url: "{{baseUrl}}/api/reservas"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "usuarioId": {{usuarioId}},
+      "espacioId": {{espacioId}},
+      "fechaInicio": "{{inicioReserva}}",
+      "fechaFin": "{{finReserva}}",
+      "cantidadAsistentes": 5
+    }
+auth:
+  type: basic
+  credentials:
+    username: estudiante
+    password: estudiante999
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Buscar una franja posterior a las reservas del espacio de práctica.
+      pm.sendRequest(pm.collectionVariables.get("baseUrl") + "/api/reservas", (err, res) => {
+          if (err || res.code !== 200) { throw new Error("No se pudieron consultar reservas"); }
+          const reservas = res.json().filter(r => r.espacioId == pm.collectionVariables.get("espacioId"));
+          const ultimaFecha = reservas.reduce((max, r) => Math.max(max, new Date(r.fechaFin).getTime()), Date.now() + 7*24*60*60*1000);
+          const inicio = new Date(ultimaFecha + 60*60*1000);
+          const fin = new Date(inicio.getTime() + 30*60*1000);
+          pm.collectionVariables.set("inicioReserva", inicio.toISOString().slice(0,23));
+          pm.collectionVariables.set("finReserva", fin.toISOString().slice(0,23));
+      });
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("HTTP 401", () => pm.response.to.have.status(401));
+    language: text/javascript
+order: 6000
